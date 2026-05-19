@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FMS Kurdistan Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --teal: #0d7377;
+    --teal-light: #14a085;
+    --dark: #080c10;
+    --dark2: #0f1620;
+    --dark3: #162030;
+    --card: rgba(15,22,32,0.85);
+    --border: rgba(201,168,76,0.18);
+    --text: #e8e4da;
+    --muted: #8a9ab0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- BACKGROUND ---- */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(13,115,119,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(201,168,76,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(20,160,133,0.06) 0%, transparent 70%),
+      var(--dark);
+  }
+  .bg-canvas::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  /* ---- LANGUAGE SWITCHER ---- */
+  .lang-bar {
+    position: relative; z-index: 10;
+    display: flex; justify-content: center; gap: 6px;
+    padding: 18px 0 0;
+    animation: fadeDown 0.6s ease both;
+  }
+  .lang-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .lang-btn:hover { color: var(--gold-light); border-color: rgba(201,168,76,0.4); }
+  .lang-btn.active {
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(13,115,119,0.2));
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* ---- MAIN WRAPPER ---- */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+
+  /* ---- HEADER CARD ---- */
+  .header-card {
+    text-align: center;
+    padding: 36px 24px 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .header-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--teal-light), var(--gold), transparent);
+  }
+  .header-card::after {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,0.06), transparent);
+  }
+
+  /* ---- AVATAR ---- */
+  .avatar-ring {
+    width: 110px; height: 110px;
+    margin: 0 auto 20px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-ring::before {
+    content: '';
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--gold), var(--teal-light), var(--gold));
+    animation: spin 6s linear infinite;
+    z-index: 0;
+  }
+  .avatar-ring::after {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: 50%;
+    background: var(--dark2);
+    z-index: 1;
+  }
+  .avatar-img {
+    width: 104px; height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative; z-index: 2;
+    border: 2px solid var(--dark2);
+  }
+  .avatar-placeholder {
+    width: 104px; height: 104px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dark3), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, rgba(13,115,119,0.3), rgba(201,168,76,0.15));
+    border: 1px solid rgba(13,115,119,0.5);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); animation: pulse 2s ease infinite; }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .profile-bio {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-style: italic;
+    padding: 0 8px;
+  }
+  .profile-bio span { color: var(--gold-light); font-style: normal; }
+
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 16px auto;
+  }
+
+  /* ---- LINKS ---- */
+  .links-section {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .link-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative; overflow: hidden;
+  }
+  .link-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--card-accent, var(--gold));
+    border-radius: 3px 0 0 3px;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+    transform-origin: center;
+  }
+  .link-card:hover {
+    transform: translateX(4px) scale(1.01);
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(20,28,42,0.95);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+  .link-card:hover::before { transform: scaleY(1); }
+
+  .link-icon-wrap {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .link-icon-wrap svg { width: 20px; height: 20px; }
+
+  .link-info { flex: 1; }
+  .link-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e8e4da;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .link-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .link-arrow {
+    color: var(--muted);
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .link-card:hover .link-arrow { color: var(--gold); transform: translateX(3px); }
+
+  /* Icon colors */
+  .icon-instagram { color: #e1306c; }
+  .icon-whatsapp { color: #25d366; }
+  .icon-telegram { color: #2aabee; }
+  .icon-facebook { color: #1877f2; }
+  .icon-youtube { color: #ff0000; }
+  .icon-maps { color: #4285f4; }
+  .icon-web { color: var(--teal-light); }
+
+  /* ---- QR CARD (اصلاح شده برای رندر تصویر چاپی) ---- */
+  .qr-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .qr-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .qr-container {
+    display: inline-block;
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+  }
+  .qr-container:hover {
+    transform: scale(1.03);
+  }
+  .qr-static-img {
+    display: block;
+    margin: 0 auto;
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+  }
+  .qr-url {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(138,154,176,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif;
+    padding-top: 8px;
+  }
+
+  /* ---- RTL SUPPORT ---- */
+  .rtl { direction: rtl; }
+  .rtl .link-card:hover { transform: translateX(-4px) scale(1.01); }
+  .rtl .link-card::before { left: auto; right: 0; border-radius: 0 3px 3px 0; }
+  .rtl .link-arrow { transform: rotate(180deg); }
+  .rtl .link-card:hover .link-arrow { transform: rotate(180deg) translateX(3px); }
+  .rtl .link-title, .rtl .badge, .rtl .qr-title { font-family: 'Noto Kufi Arabic', sans-serif; }
+
+  /* Arabic specific */
+  .lang-ar .profile-name { font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; }
+  .lang-ar .profile-bio { font-family: 'Noto Kufi Arabic', sans-serif; font-style: normal; }
+  .lang-ar .footer { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; }
+
+  /* Kurdish specific */
+  .lang-ku .profile-name { font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; }
+  .lang-ku .profile-bio { font-family: 'Noto Kufi Arabic', sans-serif; font-style: normal; }
+  .lang-ku .footer { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50%      { opacity:0.5; transform: scale(0.8); }
+  }
+
+  .link-card:nth-child(1) { animation: fadeUp 0.5s 0.15s ease both; }
+  .link-card:nth-child(2) { animation: fadeUp 0.5s 0.20s ease both; }
+  .link-card:nth-child(3) { animation: fadeUp 0.5s 0.25s ease both; }
+  .link-card:nth-child(4) { animation: fadeUp 0.5s 0.30s ease both; }
+  .link-card:nth-child(5) { animation: fadeUp 0.5s 0.35s ease both; }
+  .link-card:nth-child(6) { animation: fadeUp 0.5s 0.40s ease both; }
+  .link-card:nth-child(7) { animation: fadeUp 0.5s 0.45s ease both; }
+</style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('ku')">KU</button>
+  <button class="lang-btn" onclick="setLang('ar')">AR</button>
+</div>
+
+<div class="wrapper" id="main-wrapper">
+
+  <div class="header-card" id="header-card">
+    <div class="avatar-ring">
+      <img
+        id="profile-img"
+        class="avatar-img"
+        src="https://i.postimg.cc/zvpMfGfX/Untitled-design-(5).png"
+        alt="FMS Kurdistan Center"
+        onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+      />
+      <div class="avatar-placeholder" id="avatar-fallback" style="display:none;">BT</div>
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span id="badge-text">Education Center</span>
+    </div>
+    <div class="profile-name">FMS Kurdistan Center</div>
+    <div class="divider"></div>
+    <div class="profile-bio" id="profile-bio">
+      <span>FMS</span> Final Mutation for Students in Kurdistan<br/>
+    </div>
+  </div>
+
+  <div class="links-section" id="links-section">
+
+    <a href="https://www.instagram.com/fms_kurdistan_center?igsh=Y3B6aXJiZzI5OG80" target="_blank" class="link-card" style="--card-accent:#e1306c;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-instagram">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">Instagram</span>
+        <span class="link-sub" id="sub-instagram">Follow on Instagram</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://wa.me/9647717335252" target="_blank" class="link-card" style="--card-accent:#25d366;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-whatsapp">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">WhatsApp</span>
+        <span class="link-sub" id="sub-whatsapp">Send a message</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://t.me/fmskurdistan" target="_blank" class="link-card" style="--card-accent:#2aabee;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-telegram">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">Telegram</span>
+        <span class="link-sub" id="sub-telegram">Join on Telegram</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://www.facebook.com/share/1DwZknoZVF/" target="_blank" class="link-card" style="--card-accent:#1877f2;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-facebook">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">Facebook</span>
+        <span class="link-sub" id="sub-facebook">Like the page</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://youtube.com/@fmskurdistan?si=O9HsEAS9Lobjlhqe" target="_blank" class="link-card" style="--card-accent:#ff0000;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-youtube">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">YouTube</span>
+        <span class="link-sub" id="sub-youtube">Watch videos</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="http://maps.google.com" target="_blank" class="link-card" style="--card-accent:#4285f4;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-maps">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">Google Maps</span>
+        <span class="link-sub" id="sub-maps">Find the location</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://fmskurdistan.com" target="_blank" class="link-card" style="--card-accent:#14a085;">
+      <div class="link-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-web">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <span class="link-title">FMS Kurdistan</span>
+        <span class="link-sub" id="sub-web">Official Website</span>
+      </div>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+  </div>
+
+  <div class="qr-card">
+    <div class="qr-title" id="qr-label">Scan to Share</div>
+    <div class="qr-container">
+      <img src="frame.jpg" class="qr-static-img" alt="FMS QR Code">
+    </div>
+    <div class="qr-url" id="qr-url-text">fmskurdistan.com</div>
+  </div>
+
+  <div class="footer" id="footer-text">FMS Kurdistan Center — 2025</div>
+
+</div>
+
+<script>
+  const translations = {
+    en: {
+      dir: "ltr",
+      langClass: "lang-en",
+      badge: "Education Center",
+      bio: "<span>FMS</span> Final Mutation for Students in Kurdistan<br/>",
+      subs: {
+        instagram: "Follow on Instagram",
+        whatsapp: "Send a message",
+        telegram: "Join on Telegram",
+        facebook: "Like the page",
+        youtube: "Watch videos",
+        maps: "Find the location",
+        web: "Official Website"
+      },
+      qrLabel: "Scan to Share",
+      footer: "FMS Kurdistan Center — 2025"
+    },
+    ku: {
+      dir: "rtl",
+      langClass: "lang-ku",
+      badge: "ناوەندی ڕاهێنان",
+      bio: "<span>FMS</span> ناوەندی ڕاهێنانی FMS کوردستان<br/>",
+      subs: {
+        instagram: "له‌ ئینستاگرام فۆڵۆو بكه‌",
+        whatsapp: "په‌یامێك بنێره‌",
+        telegram: "جۆین به‌ له‌ تیلیگرام",
+        facebook: "لایک بکە",
+        youtube: "بینه‌ری ڤیدیۆكان ببه‌",
+        maps: "شوێنه‌كه‌مان بدۆزه‌ره‌وه‌",
+        web: "ماڵپه‌ڕی فه‌رمی"
+      },
+      qrLabel: "بسکینە بۆ هاوبشیکردن",
+      footer: "ناوەندی ڕاهێنانی FMS کوردستان — ٢٠٢٥"
+    },
+    ar: {
+      dir: "rtl",
+      langClass: "lang-ar",
+      badge: "مركز تدريب",
+      bio: "<span>FMS</span> مركز تدريب FMS كردستان<br/>",
+      subs: {
+        instagram: "تابعنا على انستغرام",
+        whatsapp: "أرسل رسالة",
+        telegram: "انضم إلى تيليغرام",
+        facebook: "أعجب بالصفحة",
+        youtube: "شاهد الفيديوهات",
+        maps: "اعثر على موقعنا",
+        web: "الموقع الرسمي"
+      },
+      qrLabel: "امسح للمشاركة",
+      footer: "مركز تدريب FMS كردستان — ٢٠٢٥"
+    }
+  };
+
+  function setLang(lang) {
+    const t = translations[lang];
+    const wrapper = document.getElementById('main-wrapper');
+    const headerCard = document.getElementById('header-card');
+
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', t.dir);
+    wrapper.className = 'wrapper ' + (t.dir === 'rtl' ? 'rtl' : '');
+    headerCard.className = 'header-card ' + t.langClass;
+
+    document.getElementById('badge-text').textContent = t.badge;
+    document.getElementById('profile-bio').innerHTML = t.bio;
+    document.getElementById('sub-instagram').textContent = t.subs.instagram;
+    document.getElementById('sub-whatsapp').textContent = t.subs.whatsapp;
+    document.getElementById('sub-telegram').textContent = t.subs.telegram;
+    document.getElementById('sub-facebook').textContent = t.subs.facebook;
+    document.getElementById('sub-youtube').textContent = t.subs.youtube;
+    document.getElementById('sub-maps').textContent = t.subs.maps;
+    document.getElementById('sub-web').textContent = t.subs.web;
+    document.getElementById('qr-label').textContent = t.qrLabel;
+    document.getElementById('footer-text').innerHTML = t.footer;
+
+    const linkTitles = document.querySelectorAll('.link-title');
+    linkTitles.forEach(el => {
+      el.style.fontFamily = (lang === 'ar' || lang === 'ku')
+        ? "'Noto Kufi Arabic', sans-serif"
+        : "'Playfair Display', serif";
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    if (window.event && window.event.target) {
+      window.event.target.classList.add('active');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if(window.location.hostname) {
+      document.getElementById('qr-url-text').textContent = window.location.hostname;
+    }
+  });
+</script>
+</body>
+</html>
